@@ -47,6 +47,11 @@ def test_sample_args_are_valid_against_the_published_schemas(client):
         Draft202012Validator(schemas[s["tool"]]).validate(s["request"]["args"])
 
 
+def test_manual_test_page_is_served(client):
+    r = client.get("/")
+    assert r.status_code == 200 and "text/html" in r.headers["content-type"]
+
+
 # ---------- malformed requests ----------
 
 def post_raw(client, tool, body, content_type="application/json"):

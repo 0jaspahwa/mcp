@@ -9,6 +9,7 @@ import os
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.responses import FileResponse
 
 from .store import Store
 from .tools import call_tool, describe_tools
@@ -21,6 +22,10 @@ def create_app(data_dir=None, log_path=None) -> FastAPI:
                   log_path or os.environ.get("ACTIONS_LOG", ROOT / "actions_log.jsonl"))
     app = FastAPI(title="Alcovia assistant tools")
     app.state.store = store
+
+    @app.get("/", include_in_schema=False)
+    def test_page():
+        return FileResponse(Path(__file__).parent / "static" / "index.html")
 
     @app.get("/tools")
     def list_tools():

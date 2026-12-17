@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alcovia tools</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 760px; margin: 24px auto; padding: 0 12px; }
+  label { display: block; margin-top: 10px; font-weight: 600; }
+  input, select, textarea { width: 100%; box-sizing: border-box; font: 13px monospace; padding: 6px; }
+  textarea { height: 90px; }
+  button { margin: 12px 8px 0 0; padding: 6px 14px; }
+  #desc { color: #555; margin: 6px 0 0; }
+  pre { background: #f4f4f4; padding: 10px; overflow: auto; min-height: 60px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<h2>Alcovia tools</h2>
+<p>A bare test page. The API is the product; see <code>GET /tools</code>.</p>
+
+<label>Caller</label>
+<div style="display:flex; gap:8px">
+  <input id="caller" value="P004" style="flex:2">
+  <select id="role" style="flex:1"><option>parent</option><option>teen</option><option>coach</option></select>
+</div>
+
+<label>Tool</label>
+<select id="tool"></select>
+<p id="desc"></p>
+
+<label>Args (JSON)</label>
+<textarea id="args">{}</textarea>
+
+<button id="send">Send</button><button id="reset">Reset data</button>
+<pre id="out"></pre>
+
+<script>
+const $ = id => document.getElementById(id);
+let tools = [];
+
+function template(schema) {
+  const args = {};
+  for (const name of schema.required || []) args[name] = "";
+  if ("student_id" in schema.properties) args.student_id = "";
+  return JSON.stringify(args, null, 2);
+}
+
+function pick() {
+  const t = tools.find(t => t.name === $("tool").value);
+  $("desc").textContent = t.description;
+  $("args").value = template(t.input_schema);
+}
+
+async function show(promise) {
+  const res = await promise;
+  $("out").textContent = JSON.stringify(await res.json(), null, 2);
+}
+
+$("tool").onchange = pick;
+$("send").onclick = () => {
+  let args;
+  try { args = JSON.parse($("args").value || "{}"); }
+  catch (e) { $("out").textContent = "Args are not valid JSON: " + e.message; return; }
+  show(fetch("/tools/" + $("tool").value, {
+    method: "POST", headers: {"content-type": "application/json"},
+    body: JSON.stringify({caller_id: $("caller").value, role: $("role").value, args})
+  }));
+};
+$("reset").onclick = () => show(fetch("/reset", {method: "POST"}));
+
+fetch("/tools").then(r => r.json()).then(body => {
+  tools = body.data.tools;
+  $("tool").innerHTML = tools.map(t => `<option>${t.name}</option>`).join("");
+  pick();
+});
+</script>
+</body>
+</html>
