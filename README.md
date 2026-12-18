@@ -11,6 +11,8 @@ Python 3.11+. `GET /` is a bare page for trying tools by hand; the API is the pr
 
 ## How a call flows
 
+Full design with diagrams: [docs/HLD.md](docs/HLD.md).
+
 `main.py` (HTTP only) → `tools.call_tool`, which always runs the same steps in this order:
 
 1. The tool exists.
