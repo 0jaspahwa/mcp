@@ -1,5 +1,9 @@
 # High-level design: Alcovia assistant tool layer
 
+![Main HLD](hld.svg)
+
+*Main diagram. Edit it by opening `hld.excalidraw` at excalidraw.com.*
+
 ## 1. Goal
 
 The Alcovia app will have an AI assistant for teens, parents and coaches. The model decides *which* tool to call; this service decides *what is allowed and what is true*. A model can be talked into anything, so every rule (privacy, policy, data correctness) lives in code here, not in a prompt.
