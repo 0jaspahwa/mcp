@@ -4,7 +4,7 @@
 
 ```bash
 pip install -r requirements.txt && python -m app      # http://127.0.0.1:8000  (PORT / HOST env vars to change)
-python -m pytest                                       # 188 tests, ~20 s
+python -m pytest                                       # 189 tests, ~10 s
 ```
 
 Python 3.11+. `GET /` is a bare page for trying tools by hand; the API is the product. Tool errors come back as HTTP 200 with `{"ok": false, ...}`: they are answers for the model, not transport failures. `GET /tools` returns `{"ok": true, "data": {"tools": [...], "error_codes": {...}}}`.
