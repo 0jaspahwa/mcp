@@ -1,4 +1,4 @@
-# High-level design: Alcovia assistant tool layer
+# High-level design: assistant tool layer
 
 ![Main HLD](hld.svg)
 
@@ -6,7 +6,7 @@
 
 ## 1. Goal
 
-The Alcovia app will have an AI assistant for teens, parents and coaches. The model decides *which* tool to call; this service decides *what is allowed and what is true*. A model can be talked into anything, so every rule (privacy, policy, data correctness) lives in code here, not in a prompt.
+The app will have an AI assistant for teens, parents and coaches. The model decides *which* tool to call; this service decides *what is allowed and what is true*. A model can be talked into anything, so every rule (privacy, policy, data correctness) lives in code here, not in a prompt.
 
 Out of scope: the model itself, real login, sending messages, and the UI (a bare test page exists only for manual checks).
 
@@ -14,7 +14,7 @@ Out of scope: the model itself, real login, sending messages, and the UI (a bare
 
 ```mermaid
 flowchart LR
-    U["Teen / Parent / Coach"] --> APP["Alcovia app<br/>(logged-in identity)"]
+    U["Teen / Parent / Coach"] --> APP["Mobile / web app<br/>(logged-in identity)"]
     APP --> LLM["AI assistant (model)"]
     LLM -- "GET /tools<br/>(names, descriptions, schemas)" --> SVC
     LLM -- "POST /tools/{name}<br/>caller_id + role + args" --> SVC["Tool service<br/>(this repo)"]
